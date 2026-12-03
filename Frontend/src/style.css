@@ -1,26 +1,89 @@
 body {
-  font-family: Georgia, serif;
-  font-weight: bold;
-  margin: 1rem 2rem;
+  padding-top: 5rem;
+  font-family: system-ui, sans-serif;
+  color: #1f2937;
+  background-color: #f5f7fa;
+}
+
+main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 1rem;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+}
+
+p,
+ul {
+  color: #6b7280;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: #3f51b5;
+}
+form {
+  width: 100%;
+  max-width: 30rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+input,
+textarea,
+select,
+button {
+  padding: 12px;
+  font: inherit;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 22px;
+}
+
+button {
+  color: white;
+  background-color: #3f51b5;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #303f9f;
 }
 
 .button {
-  font: inherit;
-  font-size: 1.6rem;
+  padding: 12px 24px;
   color: white;
+  text-decoration: none;
   background-color: #3f51b5;
-  border: 2px solid #283593;
   border-radius: 10px;
-  display: inline-block;
-  margin: 4px 2px;
-  padding: 15px 32px;
-  cursor: pointer;
 }
 
 .button:hover {
   background-color: #303f9f;
 }
-.button:focus-visible {
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
   outline: 3px solid #ffb300;
   outline-offset: 3px;
 }

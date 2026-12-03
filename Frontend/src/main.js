@@ -1,8 +1,29 @@
 import "./style.css";
-document.querySelector("#app").innerHTML = `
-<div class = "Start">
-<h1>AssetHub</h1>
-<h2>Inventarverwaltung für IT-Geräte.</h2>
-</div>
-<button class= "button">Zur Inventarverwaltung</button>
+import { inventarSeite } from "./inventar.js";
+
+if (location.pathname !== "/") {
+  //redirect so the programm works as intendet
+  location.replace("/");
+}
+
+const startSeite = `
+<main>
+  <header>
+    <h1>AssetHub</h1>
+    <p>Inventarverwaltung für IT-Geräte</p>
+  </header>
+  <a class="button" href="#inventar">Zur Inventarverwaltung</a>
+</main>
 `;
+
+// zeigt die Seite, die zur Adresse passt
+function zeigeSeite() {
+  if (location.hash === "#inventar") {
+    document.querySelector("#app").innerHTML = inventarSeite;
+  } else {
+    document.querySelector("#app").innerHTML = startSeite;
+  }
+}
+
+window.addEventListener("hashchange", zeigeSeite);
+zeigeSeite();
