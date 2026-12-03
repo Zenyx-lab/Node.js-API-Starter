@@ -8,6 +8,14 @@ export async function getAssets() {
   }
   return data;
 }
+export async function getAsset(id) {
+  const response = await fetch(base + "/" + id); // Adresse
+  const data = await response.json(); // liest den Body der Antwort
+  if (!response.ok) {
+    throw new Error("Anfrage fehlgeschlagen");
+  }
+  return data;
+}
 export async function createAsset(asset) {
   const response = await fetch(base, {
     method: "POST",
