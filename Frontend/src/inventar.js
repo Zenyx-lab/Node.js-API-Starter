@@ -1,3 +1,37 @@
+import { getAssets, createAsset } from "./api.js";
+
+function zeigeListe(assets) {
+  const liste = document.querySelector("#asset-liste");
+  liste.innerHTML = "";
+  for (const asset of assets) {
+    const li = document.createElement("li");
+    li.textContent = `${asset.name} – ${asset.type} – ${asset.status}`;
+    liste.appendChild(li);
+  }
+}
+
+async function aktualisiereListe() {
+  zeigeListe(await getAssets());
+}
+
+export async function initInventar() {
+  await aktualisiereListe();
+
+  document
+    .querySelector("#asset-form")
+    .addEventListener("submit", async (event) => {
+      event.preventDefault();
+      await createAsset({
+        name: document.querySelector("#name").value,
+        description: document.querySelector("#description").value,
+        type: document.querySelector("#type").value,
+        status: document.querySelector("#status").value,
+      });
+      event.target.reset();
+      await aktualisiereListe();
+    });
+}
+
 export const inventarSeite = `
 <main>
   <h1>Inventar</h1>
@@ -38,7 +72,6 @@ export const inventarSeite = `
   <h2>Geräte</h2>
   <ul id="asset-liste">
     <li>
-      <strong>Notebook 01</strong> – Laptop – Verfügbar
       <button type="button">Bearbeiten</button>
     </li>
   </ul>

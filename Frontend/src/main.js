@@ -1,5 +1,5 @@
 import "./style.css";
-import { inventarSeite } from "./inventar.js";
+import { initInventar, inventarSeite } from "./inventar.js";
 
 if (location.pathname !== "/") {
   //redirect so the programm works as intendet
@@ -20,6 +20,7 @@ const startSeite = `
 function zeigeSeite() {
   if (location.hash === "#inventar") {
     document.querySelector("#app").innerHTML = inventarSeite;
+    initInventar();
   } else {
     document.querySelector("#app").innerHTML = startSeite;
   }
