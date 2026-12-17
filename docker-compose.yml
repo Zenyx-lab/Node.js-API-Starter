@@ -1,0 +1,10 @@
+services:
+  assethub:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - daten:/app/data
+
+volumes:
+  daten:
