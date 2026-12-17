@@ -1,13 +1,38 @@
-import { getAssets, createAsset } from "./api.js";
+import { getAssets, getAsset, createAsset, updateAsset, deleteAsset } from "./api.js";
+
+// ID des Geräts, das gerade bearbeitet wird (null = neues Gerät anlegen)
+let bearbeiteId = null;
 
 function zeigeListe(assets) {
   const liste = document.querySelector("#asset-liste");
   liste.innerHTML = "";
   for (const asset of assets) {
     const li = document.createElement("li");
-    li.textContent = `${asset.name} – ${asset.type} – ${asset.status}`;
+    li.textContent = `${asset.id} – ${asset.name} – ${asset.type} – ${asset.status} `;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Bearbeiten";
+    button.addEventListener("click", () => starteBearbeiten(asset));
+
+    li.appendChild(button);
     liste.appendChild(li);
   }
+}
+
+function starteBearbeiten(asset) {
+  bearbeiteId = asset.id;
+  document.querySelector("#name").value = asset.name;
+  document.querySelector("#description").value = asset.description;
+  document.querySelector("#type").value = asset.type;
+  document.querySelector("#status").value = asset.status;
+  document.querySelector("#speichern-button").textContent = "Änderungen speichern";
+}
+
+function beendeBearbeiten() {
+  bearbeiteId = null;
+  document.querySelector("#asset-form").reset();
+  document.querySelector("#speichern-button").textContent = "Speichern";
 }
 
 async function aktualisiereListe() {
@@ -21,17 +46,50 @@ export async function initInventar() {
     .querySelector("#asset-form")
     .addEventListener("submit", async (event) => {
       event.preventDefault();
-      await createAsset({
+      const daten = {
         name: document.querySelector("#name").value,
         description: document.querySelector("#description").value,
         type: document.querySelector("#type").value,
         status: document.querySelector("#status").value,
-      });
-      event.target.reset();
-      await aktualisiereListe();
+      };
+      try {
+        if (bearbeiteId) {
+          await updateAsset(bearbeiteId, daten);
+        } else {
+          await createAsset(daten);
+        }
+        beendeBearbeiten();
+        await aktualisiereListe();
+      } catch (error) {
+        zeigeErgebnis("Fehler: " + error.message);
+      }
+    });
+
+  document
+    .querySelector("#id-form")
+    .addEventListener("submit", async (event) => {
+      // verhindert das Neuladen der Seite
+      event.preventDefault();
+      const id = document.querySelector("#asset-id").value;
+      try {
+        if (event.submitter.id === "suchen-button") {
+          const asset = await getAsset(id);
+          zeigeErgebnis(`${asset.name} – ${asset.type} – ${asset.status}`);
+        } else {
+          await deleteAsset(id);
+          if (id === bearbeiteId) beendeBearbeiten();
+          zeigeErgebnis("Gerät gelöscht");
+          await aktualisiereListe();
+        }
+      } catch (error) {
+        zeigeErgebnis("Fehler: " + error.message);
+      }
     });
 }
 
+function zeigeErgebnis(text) {
+  document.querySelector("#such-ergebnis").textContent = text;
+}
 export const inventarSeite = `
 <main>
   <h1>Inventar</h1>
@@ -44,7 +102,7 @@ export const inventarSeite = `
     <button type="submit" id="suchen-button">Suchen</button>
     <button type="submit" id="löschen-button">Löschen</button>
   </form>
-
+  <p id="such-ergebnis"></p>
   <h2>Neues Gerät</h2>
   <form id="asset-form">
     <label for="name">Name</label>
@@ -66,7 +124,7 @@ export const inventarSeite = `
       <option value="loaned">Ausgeliehen</option>
     </select>
 
-    <button type="submit">Speichern</button>
+    <button type="submit" id="speichern-button">Speichern</button>
   </form>
 
   <h2>Geräte</h2>
