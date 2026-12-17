@@ -12,6 +12,8 @@ Der Starter enthält die vorbereitete Express-API für **DevBoard**, **AssetHub*
 │   └── server.js        # Express-API (alle Endpunkte)
 ├── docs/
 │   └── API.md           # Ausführliche API-Dokumentation
+├── Dockerfile           # Container-Image für Backend und Frontend
+├── docker-compose.yml   # Startet den Container mit Datenvolume
 └── README.md
 ```
 
@@ -35,6 +37,14 @@ Der Starter enthält die vorbereitete Express-API für **DevBoard**, **AssetHub*
 |---|---|---|
 | `PORT` | `3000` | Port der API |
 | `DATA_DIR` | `./data` | Speicherort der JSON-Dateien (relativ zum Arbeitsverzeichnis) |
+
+## Docker
+
+```bash
+docker compose up --build
+```
+
+Öffne <http://localhost:3000>. Die Daten liegen im Volume `daten` und bleiben nach einem Neustart erhalten. Beenden mit `docker compose down`. Das Backend liefert das gebaute Frontend selbst aus, ein Nginx ist deshalb nicht nötig.
 
 ## API-Vertrag
 
