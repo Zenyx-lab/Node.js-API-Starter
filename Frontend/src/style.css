@@ -87,3 +87,38 @@ select:focus-visible {
   outline: 3px solid #ffb300;
   outline-offset: 3px;
 }
+
+.feld-fehler,
+#liste-status.fehler {
+  color: #b91c1c;
+  margin: 0;
+}
+
+#liste-status.info {
+  color: #6b7280;
+}
+
+#asset-liste {
+  width: 100%;
+  max-width: 30rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.asset-karte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  text-align: left;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.asset-karte span {
+  overflow-wrap: anywhere;
+}
